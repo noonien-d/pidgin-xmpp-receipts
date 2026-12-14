@@ -167,7 +167,7 @@ xmlnode_received_cb(PurpleConnection *gc, xmlnode **packet, gpointer null)
 
 				const char* strNS = xmlnode_get_namespace(nodeRequest);
 
-				if(strcmp(strNS, "urn:xmpp:receipts") == 0)
+				if (strId && strNS && (strcmp(strNS, "urn:xmpp:receipts") == 0))
 				{
 					xmlnode *message = xmlnode_new("message");
 					xmlnode_set_attrib(message, "to", strFrom);
@@ -194,7 +194,7 @@ xmlnode_received_cb(PurpleConnection *gc, xmlnode **packet, gpointer null)
 				const char* strNS 	= xmlnode_get_namespace(nodeReceived);
 				const char* strId 	= xmlnode_get_attrib(nodeReceived , "id");
 
-				if (strcmp(strNS, "urn:xmpp:receipts") == 0)
+				if (strNS && (strcmp(strNS, "urn:xmpp:receipts") == 0))
 				{
 					display_message_receipt(strId);
 				}
