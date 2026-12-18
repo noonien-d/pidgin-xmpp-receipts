@@ -26,7 +26,7 @@
 
 #define PURPLE_PLUGINS
 
-#define DISPLAY_VERSION "0.8"
+#define DISPLAY_VERSION "0.9"
 
 #include "gtkplugin.h"
 #include "version.h"
